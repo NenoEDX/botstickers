@@ -1,8 +1,10 @@
-# botstickers con sonido
+# botstickers con sonido (`.s` / `.sa`)
 
 **Español** | [English](README.en.md)
 
-Bot de WhatsApp para hacer stickers. Funciona en Termux y en Windows.
+Bot de WhatsApp para hacer stickers y stickers con sonido. Funciona en Termux (Android) y Windows.
+
+> Basado en [opgbl/BotStickers](https://github.com/opgbl/BotStickers), adaptado con comandos cortos (`.s` y `.sa`, manteniendo `#s` y `#s+a`), soporte para combinar **imagen o sticker + audio / nota de voz**, e instalación automática de `yt-dlp` en Termux.
 
 <details>
 <summary><b>¿Es seguro este bot? (toca para ver)</b></summary>
@@ -14,9 +16,9 @@ así que puedes abrirlos y leer lo que hacen.
 
 - Se conecta a tu WhatsApp como dispositivo vinculado, igual que
   WhatsApp Web.
-- Responde solo cuando alguien manda un comando (#menu, #s, #s+a, #toimg,
-  #tomp4, #recortar, #s-name y los del dueño). Nunca manda mensajes por
-  su cuenta ni publica estados.
+- Responde solo cuando alguien manda un comando (`.menu`, `.s`, `.sa`, `.toimg`,
+  `.tomp4`, `.recortar`, `.s-name` —o sus equivalentes con `#`— y los del dueño).
+  Nunca manda mensajes por su cuenta ni publica estados.
 - Los comandos del dueño (#menu-owner, #grupos, #privado, #limite, #listagrupos,
   #permitir, #quitar, #paquete y #duracion) solo funcionan con tu número personal. Si otra persona los
   manda, el bot no le contesta.
@@ -31,15 +33,14 @@ así que puedes abrirlos y leer lo que hacen.
 
 #### A qué se conecta
 
-- Al instalarse, descarga lo que necesita de Termux (pkg) y de npm, que
-  son los sitios oficiales.
-- yt-dlp e instaloader no vienen con el bot. Si quieres stickers desde
-  links, los instalas tú con pkg, winget o pip, desde sus sitios oficiales.
+- Al instalarse en Termux, descarga lo que necesita desde los sitios oficiales
+  de Termux (`pkg`), `npm` y `yt-dlp` (`pip`). `instaloader` es opcional para
+  enlaces de Instagram.
 - Cuando arranca, consulta en GitHub cuál es la versión actual de
   WhatsApp Web. Después solo habla con WhatsApp.
 - Al iniciarlo, revisa en GitHub si hay una versión nueva del bot. Solo
   la descarga si tú aceptas.
-- Si alguien usa `#s <link>`, el bot baja ese video del sitio del link
+- Si alguien usa `.s <link>` (o `#s <link>`), el bot baja ese video del sitio del link
   (TikTok, Facebook, X, YouTube o Pinterest con yt-dlp; Instagram con instaloader). Solo
   baja videos públicos y no pide tu cuenta de ninguno de esos sitios. Las
   fotos de Pinterest las baja el bot directo de los servidores de imágenes
@@ -99,22 +100,32 @@ https://github.com/user-attachments/assets/dbd03b35-76f3-4806-a1fa-f1958b2dbc60
 
 ## Comandos
 
+Todos los comandos funcionan con punto (`.`) o con almohadilla (`#`).
+
 | Comando | Qué hace |
 | --- | --- |
-| `#menu` | Muestra la lista de comandos |
-| `#s` | Convierte una foto o video en sticker |
-| `#s "hola"` | Sticker con el texto "hola" abajo |
-| `#s <link>` | Sticker desde un link (TikTok, Facebook, X, YouTube, Instagram o Pinterest), recortado cuadrado y centrado |
-| `#s <link> completo` | Igual, pero con el video completo centrado (sin recortar) |
-| `#s+a` | Sticker de video con sonido |
-| `#s+a <link>` | Sticker con sonido desde un link |
-| `#toimg` | Sticker a imagen |
-| `#tomp4` | Sticker animado a video |
-| `#recortar` | Recorta las dimensiones de un video a 1:1 |
-| `#s-name "paquete" "autor"` | Cambia el nombre y el autor de un sticker |
-| `#s-name "paquete"` | Cambia el nombre de un sticker y lo deja sin autor |
+| `.menu` | Muestra la lista de comandos |
+| `.s` | Convierte una foto o video en sticker |
+| `.s "hola"` | Sticker con el texto "hola" abajo |
+| `.s <link>` | Sticker desde un link (TikTok, Facebook, X, YouTube, Instagram o Pinterest), recortado cuadrado y centrado |
+| `.s <link> completo` | Igual, pero con el video completo centrado (sin recortar) |
+| `.sa` | Sticker con sonido desde un video, o combinando **foto/sticker + audio o nota de voz** |
+| `.sa <link>` | Sticker con sonido desde un link |
+| `.toimg` | Sticker a imagen |
+| `.tomp4` | Sticker animado a video (conserva el audio si tiene) |
+| `.recortar` | Recorta las dimensiones de un video a 1:1 |
+| `.s-name "paquete" "autor"` | Cambia el nombre y el autor de un sticker |
+| `.s-name "paquete"` | Cambia el nombre de un sticker y lo deja sin autor |
 
-Manda el comando junto con la foto o el video, o respondiendo a un mensaje.
+Manda el comando junto con la foto, video o enlace, o respondiendo a un mensaje.
+
+### Cómo usar `.sa` con imagen o sticker + audio
+
+1. **En 1 paso:** responde a un audio o nota de voz enviando una foto (o video) con `.sa` en el comentario.
+2. **En 2 pasos:** responde a una imagen o sticker existente con `.sa` y, dentro de los siguientes 2 minutos, responde al audio o nota de voz con `.sa` (también funciona al revés: primero el audio y luego la foto o sticker).
+3. **Desde video o enlace:** responde a un video con `.sa` o envía `.sa <link>`.
+
+*(Los comandos clásicos `#s`, `#s+a`, `#menu`, etc. siguen funcionando igual.)*
 
 ### Comandos para el dueño
 
@@ -188,7 +199,7 @@ Para activarlos, manda `#limite on`.
 | Límite | Qué pasa si alguien se pasa |
 | --- | --- |
 | 1 s entre un comando y otro | El bot espera ese segundo y luego lo hace |
-| 5 s entre conversiones pesadas (`#s+a`, `#tomp4`, `#recortar`, `#s <link>`) | El bot espera esos segundos y luego lo hace |
+| 5 s entre conversiones pesadas (`.sa`, `.tomp4`, `.recortar`, `.s <link>`) | El bot espera esos segundos y luego lo hace |
 | 10 comandos cada 10 s por persona (siempre activo) | Avisa cuánto falta |
 | 6 conversiones pesadas por minuto | Avisa cuánto falta |
 | 15 stickers por hora por persona | Avisa en cuántos minutos puede hacer más |
@@ -213,10 +224,10 @@ porque es lo que más protege el número de un bloqueo.
 
 ### Stickers desde links
 
-Manda `#s` o `#s+a` seguido del link de un video, por ejemplo
-`#s https://vm.tiktok.com/...`. El bot baja el video, le quita los bordes
+Manda `.s` o `.sa` seguido del link de un video, por ejemplo
+`.s https://vm.tiktok.com/...`. El bot baja el video, le quita los bordes
 negros y lo recorta en cuadrado. Si agregas `completo`, no lo recorta y el
-video sale entero. Con `#s+a` el sticker lleva el sonido del video.
+video sale entero. Con `.sa` el sticker lleva el sonido del video.
 
 Solo acepta links de TikTok, Facebook, X (Twitter), YouTube, Instagram y Pinterest. Con
 cualquier otro sitio responde que no está permitido.
@@ -236,7 +247,7 @@ se revisa la duración). El sticker usa los primeros 12 segundos si lo
 hace un usuario y 20 si lo hace el dueño (se cambia con `#duracion`). Entre más largo el
 sticker, más se comprime para que no pase de 1 MB.
 
-**Links:** `#s <link>` necesita [yt-dlp](https://github.com/yt-dlp/yt-dlp) para TikTok,
+**Links:** `.s <link>` necesita [yt-dlp](https://github.com/yt-dlp/yt-dlp) para TikTok,
 Facebook, X, YouTube y Pinterest, e [instaloader](https://instaloader.github.io/) para Instagram. Los dos son
 opcionales: sin ellos, todo lo demás funciona igual.
 
@@ -279,7 +290,7 @@ stickers tardan más que en uno de gama alta o en una PC.
 
 Las fotos salen rápido casi en cualquier dispositivo. Los videos tardan más,
 porque el bot los convierte varias veces, bajando la calidad cada vez, hasta
-que el sticker pesa lo que WhatsApp permite. `#s+a` tarda un poco más porque
+que el sticker pesa lo que WhatsApp permite. `.sa` tarda un poco más porque
 también saca el audio. Con un link, primero tiene que bajar el video, así que
 ahí también cuenta tu internet.
 
@@ -317,10 +328,10 @@ Para que vaya más rápido:
 2. Para instalar el bot, abre Termux, pega esta línea y presiona Enter:
 
    ```bash
-   pkg update -y && pkg upgrade -y -o Dpkg::Options::="--force-confnew" && pkg install -y git && git clone https://github.com/opgbl/botstickers ~/botstickers && cd ~/botstickers && bash start.sh
+   pkg update -y && pkg upgrade -y -o Dpkg::Options::="--force-confnew" && pkg install -y git && git clone https://github.com/NenoEDX/botstickers ~/botstickers && cd ~/botstickers && bash start.sh
    ```
 
-   La primera vez tarda unos minutos, porque descarga todo lo que el bot necesita.
+   La primera vez tarda unos minutos, porque descarga Node.js, FFmpeg, fuentes, `yt-dlp` y las dependencias del bot.
 3. Elige cómo vincular el bot: `1` con código o `2` con QR.
 4. El bot te pide tu número personal, el del dueño. Si elegiste código, antes
    te pide también el número que vas a vincular. Escribe los números todo
@@ -481,7 +492,7 @@ dispositivo vinculado").
    otra. Después escribe:
 
    ```
-   git clone https://github.com/opgbl/botstickers
+   git clone https://github.com/NenoEDX/botstickers
    ```
 
    El bot queda en la carpeta `botstickers`, dentro de la carpeta donde
